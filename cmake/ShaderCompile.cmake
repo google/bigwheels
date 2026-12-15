@@ -59,8 +59,14 @@ function(internal_add_compile_shader_target TARGET_NAME)
         COMMENT "------ Compiling ${ARG_SHADER_STAGE} Shader [${ARG_OUTPUT_FORMAT}] ------"
         MAIN_DEPENDENCY "${ARG_SOURCE}"
         DEPENDS ${ARG_INCLUDES}
-        COMMAND ${CMAKE_COMMAND} -E echo "[${ARG_OUTPUT_FORMAT}] Compiling ${ARG_SHADER_STAGE} ${ARG_SOURCE} to ${ARG_OUTPUT_FILE}"
-        COMMAND "${ARG_COMPILER_PATH}" ${ARG_COMPILER_FLAGS} ${INCLUDE_DIRS} -Fo "${ARG_OUTPUT_FILE}" "${ARG_SOURCE}"
+                COMMAND "${CMAKE_COMMAND}"
+            "-DCOMPILER=${ARG_COMPILER_PATH}"
+            "-DCOMPILER_FLAGS=${ARG_COMPILER_FLAGS}"
+            "-DINCLUDE_DIRS=${ARG_INCLUDE_DIRS}"
+            "-DOUTPUT_FILE=${ARG_OUTPUT_FILE}"
+            "-DSOURCE=${ARG_SOURCE}"
+            -P "${CMAKE_CURRENT_LIST_DIR}/CompileShader.cmake"
+        
     )
     add_custom_target_in_folder("${TARGET_NAME}" DEPENDS "${ARG_OUTPUT_FILE}" SOURCES "${ARG_SOURCE}" ${ARG_INCLUDES} FOLDER "${ARG_TARGET_FOLDER}")
 endfunction()
