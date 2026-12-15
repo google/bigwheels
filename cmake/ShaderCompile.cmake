@@ -65,7 +65,7 @@ function(internal_add_compile_shader_target TARGET_NAME)
             "-DINCLUDE_DIRS=${ARG_INCLUDE_DIRS}"
             "-DOUTPUT_FILE=${ARG_OUTPUT_FILE}"
             "-DSOURCE=${ARG_SOURCE}"
-            -P "${CMAKE_CURRENT_LIST_DIR}/CompileShader.cmake"
+            -P "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/CompileShader.cmake"
         
     )
     add_custom_target_in_folder("${TARGET_NAME}" DEPENDS "${ARG_OUTPUT_FILE}" SOURCES "${ARG_SOURCE}" ${ARG_INCLUDES} FOLDER "${ARG_TARGET_FOLDER}")
