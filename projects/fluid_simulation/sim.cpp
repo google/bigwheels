@@ -548,8 +548,7 @@ ppx::float3 FluidSimulationApp::GenerateColor()
 
 float FluidSimulationApp::CorrectRadius(float radius) const
 {
-    float aspectRatio = GetWindowAspect();
-    return (aspectRatio > 1) ? radius * aspectRatio : radius;
+    return radius * GetWindowAspect();
 }
 
 void FluidSimulationApp::Splat(PerFrame* pFrame, ppx::float2 coordinate, ppx::float2 delta, ppx::float3 color)
